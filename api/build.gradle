@@ -52,3 +52,11 @@ if (canSign) {
         sign publishing.publications.Release
     }
 }
+
+jar {
+    manifest {
+        attributes(
+                'Automatic-Module-Name': 'opus.java.api'
+        )
+    }
+}

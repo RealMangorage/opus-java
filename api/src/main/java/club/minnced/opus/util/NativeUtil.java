@@ -87,7 +87,7 @@ public class NativeUtil {
         int readBytes;
 
         // Open and check input stream
-        InputStream is = NativeUtil.class.getResourceAsStream(path);
+        InputStream is = NativeUtil.class.getClassLoader().getResourceAsStream(path.replaceFirst("/", ""));
         if (is == null) {
             throw new FileNotFoundException("File " + path + " was not found inside JAR.");
         }
